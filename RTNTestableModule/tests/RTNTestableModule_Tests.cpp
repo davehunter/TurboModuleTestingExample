@@ -29,14 +29,14 @@ TEST_F(RTNTestableModule_Tests, SampleTest)
 
 TEST_F(RTNTestableModule_Tests, testHasTurboModuleEnv)
 {
-    facebook::jsi::Value result = _env->evaluteJavascript(
+    facebook::jsi::Value result = _env->evaluateJavascript(
         "typeof globalThis.__turboModuleProxy !== 'undefined' ? true : false;");
     EXPECT_TRUE(result.asBool());
 }
 
 TEST_F(RTNTestableModule_Tests, testCallingTurboModule)
 {
-    facebook::jsi::Value result = _env->evaluteJavascript(
+    facebook::jsi::Value result = _env->evaluateJavascript(
         "globalThis.__turboModuleProxy('RTNTestableModule').concat([1,2,3,4], '-')");
     std::string concatResult = result.asString(_env->rt()).utf8(_env->rt());
     EXPECT_EQ(concatResult, "1-2-3-4");

@@ -6,8 +6,8 @@ macro(include_turbo_module_testing app_path)
 
     FetchContent_Declare(
         TurboModuleTesting
-        GIT_REPOSITORY git@github.com:davehunter/TurboModuleTesting.git
-        GIT_TAG        4ece4320ec3516f46c8033059d8d060efabdae19
+        GIT_REPOSITORY https://github.com/davehunter/TurboModuleTesting.git
+        GIT_TAG        v0.0.2
         )
     FetchContent_MakeAvailable(TurboModuleTesting)
 
