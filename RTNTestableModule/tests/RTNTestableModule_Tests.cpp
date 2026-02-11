@@ -22,22 +22,58 @@ protected:
     std::unique_ptr<TurboModuleTestingEnvironment> _env;
 };
 
-TEST_F(RTNTestableModule_Tests, SampleTest)
-{
-    EXPECT_EQ(1 + 1, 2);
-}
-
-TEST_F(RTNTestableModule_Tests, testHasTurboModuleEnv)
-{
-    facebook::jsi::Value result = _env->evaluateJavascript(
-        "typeof globalThis.__turboModuleProxy !== 'undefined' ? true : false;");
-    EXPECT_TRUE(result.asBool());
-}
-
 TEST_F(RTNTestableModule_Tests, testCallingTurboModule)
 {
     facebook::jsi::Value result = _env->evaluateJavascript(
         "globalThis.__turboModuleProxy('RTNTestableModule').concat([1,2,3,4], '-')");
     std::string concatResult = result.asString(_env->rt()).utf8(_env->rt());
     EXPECT_EQ(concatResult, "1-2-3-4");
+}
+
+TEST_F(RTNTestableModule_Tests, testCallingTurboModuleWithEmptySeparator)
+{
+    facebook::jsi::Value result = _env->evaluateJavascript(
+        "globalThis.__turboModuleProxy('RTNTestableModule').concat([1,2,3,4], '')");
+    std::string concatResult = result.asString(_env->rt()).utf8(_env->rt());
+    EXPECT_EQ(concatResult, "1234");
+}
+
+TEST_F(RTNTestableModule_Tests, testCallingTurboModuleWithEmptyArray)
+{
+    facebook::jsi::Value result = _env->evaluateJavascript(
+        "globalThis.__turboModuleProxy('RTNTestableModule').concat([], '+')");
+    std::string concatResult = result.asString(_env->rt()).utf8(_env->rt());
+    EXPECT_EQ(concatResult, "");
+}
+
+TEST_F(RTNTestableModule_Tests, testCallingTurboModuleWithSingleElementArray)
+{
+    facebook::jsi::Value result = _env->evaluateJavascript(
+        "globalThis.__turboModuleProxy('RTNTestableModule').concat([42], '+')");
+    std::string concatResult = result.asString(_env->rt()).utf8(_env->rt());
+    EXPECT_EQ(concatResult, "42");
+}
+
+TEST_F(RTNTestableModule_Tests, testCallingTurboModuleWithNonStringSeparator)
+{
+    EXPECT_THROW(
+        _env->evaluateJavascript(
+            "globalThis.__turboModuleProxy('RTNTestableModule').concat([1,2,3,4], 0)"),
+        facebook::jsi::JSError);
+}
+
+TEST_F(RTNTestableModule_Tests, testCallingTurboModuleWithNonArray)
+{
+    EXPECT_THROW(
+        _env->evaluateJavascript(
+            "globalThis.__turboModuleProxy('RTNTestableModule').concat('not an array', '-')"),
+        facebook::jsi::JSError);
+}
+
+TEST_F(RTNTestableModule_Tests, testCallingTurboModuleWithNullArray)
+{
+    EXPECT_THROW(
+        _env->evaluateJavascript(
+            "globalThis.__turboModuleProxy('RTNTestableModule').concat(null, '-')"),
+        facebook::jsi::JSError);
 }
