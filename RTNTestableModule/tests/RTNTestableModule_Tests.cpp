@@ -26,7 +26,8 @@ TEST_F(RTNTestableModule_Tests, testCallingTurboModule)
 {
     facebook::jsi::Value result = _env->evaluateJavascript(
         "globalThis.__turboModuleProxy('RTNTestableModule').concat([1,2,3,4], '-')");
-    std::string concatResult = result.asString(_env->rt()).utf8(_env->rt());
+    EXPECT_TRUE(result.isString());
+    std::string concatResult = facebook::react::Bridging<std::string>::fromJs(_env->rt(), result.getString(_env->rt()));
     EXPECT_EQ(concatResult, "1-2-3-4");
 }
 
@@ -34,7 +35,8 @@ TEST_F(RTNTestableModule_Tests, testCallingTurboModuleWithEmptySeparator)
 {
     facebook::jsi::Value result = _env->evaluateJavascript(
         "globalThis.__turboModuleProxy('RTNTestableModule').concat([1,2,3,4], '')");
-    std::string concatResult = result.asString(_env->rt()).utf8(_env->rt());
+    EXPECT_TRUE(result.isString());
+    std::string concatResult = facebook::react::Bridging<std::string>::fromJs(_env->rt(), result.getString(_env->rt()));
     EXPECT_EQ(concatResult, "1234");
 }
 
@@ -42,7 +44,8 @@ TEST_F(RTNTestableModule_Tests, testCallingTurboModuleWithEmptyArray)
 {
     facebook::jsi::Value result = _env->evaluateJavascript(
         "globalThis.__turboModuleProxy('RTNTestableModule').concat([], '+')");
-    std::string concatResult = result.asString(_env->rt()).utf8(_env->rt());
+    EXPECT_TRUE(result.isString());
+    std::string concatResult = facebook::react::Bridging<std::string>::fromJs(_env->rt(), result.getString(_env->rt()));
     EXPECT_EQ(concatResult, "");
 }
 
@@ -50,7 +53,8 @@ TEST_F(RTNTestableModule_Tests, testCallingTurboModuleWithSingleElementArray)
 {
     facebook::jsi::Value result = _env->evaluateJavascript(
         "globalThis.__turboModuleProxy('RTNTestableModule').concat([42], '+')");
-    std::string concatResult = result.asString(_env->rt()).utf8(_env->rt());
+    EXPECT_TRUE(result.isString());
+    std::string concatResult = facebook::react::Bridging<std::string>::fromJs(_env->rt(), result.getString(_env->rt()));
     EXPECT_EQ(concatResult, "42");
 }
 
